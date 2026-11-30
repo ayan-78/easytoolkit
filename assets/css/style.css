@@ -257,3 +257,21 @@ html[data-theme="dark"] input[type="search"]:focus{
   box-shadow:0 0 0 3px rgba(244,197,66,.18)!important;
   outline:0!important;
 }
+
+/* Final contrast correction for the Contact call-to-action in dark mode */
+html[data-theme="dark"] .nav-links .nav-cta,
+html[data-theme="dark"] .nav-links a.nav-cta,
+html[data-theme="dark"] #mainNav .nav-cta{
+  background:#f4c542!important;
+  background-color:#f4c542!important;
+  color:#111!important;
+  -webkit-text-fill-color:#111!important;
+  border:1px solid #f4c542!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] .nav-links .nav-cta:hover,
+html[data-theme="dark"] #mainNav .nav-cta:hover{
+  background:#ffda62!important;
+  color:#111!important;
+  -webkit-text-fill-color:#111!important;
+}
