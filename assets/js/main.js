@@ -22,6 +22,7 @@
     window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
   }
   const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
-  const currentPath=window.location.pathname.replace(/\\/$/,'')||'/';
-  document.querySelectorAll('.nav-links a').forEach(link=>{const linkPath=new URL(link.href,window.location.origin).pathname.replace(/\\/$/,'')||'/';if(linkPath===currentPath)link.setAttribute('aria-current','page');});
+  const trimSlash=path=>path.length>1&&path.endsWith('/')?path.slice(0,-1):path;
+  const currentPath=trimSlash(window.location.pathname)||'/';
+  document.querySelectorAll('.nav-links a').forEach(link=>{const linkPath=trimSlash(new URL(link.href,window.location.origin).pathname)||'/';if(linkPath===currentPath)link.setAttribute('aria-current','page');});
 })();
