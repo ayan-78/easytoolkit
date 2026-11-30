@@ -1,25 +1,34 @@
 # EasyToolKit
 
-A responsive multi-page static website for free image, PDF, text and calculator utilities.
+Responsive multi-page static website with free browser-based utilities for images, PDFs, text and everyday calculations.
 
-## Pages
-- `index.html` — Home
-- `about.html` — About
-- `services.html` — Services/tool categories
-- `faq.html` — FAQ
-- `contact.html` — Contact form (mailto demo; configure owner email)
-- `privacy.html` — Privacy overview (update to match actual site practices)
-- `tools/index.html` — Tool directory
-- `tools/image-compressor.html` — Browser-based image compressor
-- `tools/pdf-tools.html` — Browser-based PDF merger (loads PDF-lib from jsDelivr CDN)
-- `tools/text-tools.html` — Text case and cleanup utility
-- `tools/calculator.html` — Basic arithmetic and percentage calculator
+## Pages and tools
+- Home and searchable tool directory
+- Image compressor
+- PDF merger
+- Text case converter
+- Basic calculator
+- Age calculator
+- Percentage calculator and percentage change
+- Discount calculator
+- Word and character counter
+- Length, weight and temperature converter
+- About, services, FAQ, contact, privacy and custom 404 pages
 
-## Before publishing
-1. Replace `YOUR-DOMAIN.com` in canonical tags, `sitemap.xml`, and `robots.txt` with your actual domain.
-2. In `contact.html`, replace `your-email@example.com` with the contact email you want the form to open.
-3. Review `privacy.html` and `faq.html` for the actual hosting, advertising, analytics, cookies, and processing behavior.
-4. Test all tools on mobile and desktop, including image file formats and PDF documents.
+## Design and accessibility
+- Updated blue-violet accent theme, responsive layouts and subtle card motion
+- Mobile navigation, keyboard focus states and reduced-motion support
+- Searchable tool directory and homepage tool search
 
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static server. For GitHub Pages or Vercel, deploy the folder as a static site.
+## Monetag
+See [MONETAG_SETUP.md](MONETAG_SETUP.md). The Monetag loader is prepared, but ads remain inactive until you paste the exact tag generated in your Monetag dashboard into `monetag-tag.html`. Some ad formats require the verification meta tag and/or Monetag-provided `sw.js` in the root.
+
+## SEO before launch
+- Set the real production domain in the sitemap and robots sitemap directive.
+- Add a canonical URL for the production homepage and all indexable pages.
+- Confirm each page's title, description and content matches the actual tool.
+- Review privacy, advertising and cookie/consent disclosures.
+- Test every tool on mobile and desktop after Vercel redeploys.
+
+## Deploy
+The repository is a static site and can be deployed through the connected Vercel/GitHub workflow. A push to the production branch normally triggers a deployment when Git integration is configured.
