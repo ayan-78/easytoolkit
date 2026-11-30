@@ -219,3 +219,41 @@ html[data-theme="dark"] textarea::selection{
   background:#f4c542;
   color:#111;
 }
+
+/* Screenshot fixes: remove the desktop nav slab and ensure readable dark search */
+@media(min-width:761px){
+  html[data-theme="dark"] .nav-links,
+  html[data-theme="dark"] #mainNav{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    outline:0!important;
+  }
+  html[data-theme="dark"] #mainNav>a{
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+}
+html[data-theme="dark"] .tool-search-wrap #directorySearch,
+html[data-theme="dark"] #directorySearch,
+html[data-theme="dark"] input[type="search"]{
+  background-color:#171717!important;
+  background-image:none!important;
+  color:#f5f5f5!important;
+  -webkit-text-fill-color:#f5f5f5!important;
+  border:1px solid #3a3a3a!important;
+  caret-color:#f4c542!important;
+  color-scheme:dark!important;
+}
+html[data-theme="dark"] #directorySearch::placeholder,
+html[data-theme="dark"] input[type="search"]::placeholder{
+  color:#a8a8a8!important;
+  -webkit-text-fill-color:#a8a8a8!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] #directorySearch:focus,
+html[data-theme="dark"] input[type="search"]:focus{
+  border-color:#f4c542!important;
+  box-shadow:0 0 0 3px rgba(244,197,66,.18)!important;
+  outline:0!important;
+}
