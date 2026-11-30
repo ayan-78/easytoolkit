@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://easytoolkit.vercel.app/sitemap.xml
