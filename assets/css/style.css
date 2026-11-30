@@ -145,8 +145,10 @@ input:focus,textarea:focus,select:focus{border-color:#8098ed;box-shadow:0 0 0 4p
 html[data-theme="dark"] .nav-links{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] .menu-toggle,html[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--ink)}
 /* Mobile navigation becomes an accessible slide-in side drawer */
-.nav-backdrop{position:fixed;inset:0;background:rgba(8,16,38,.48);z-index:109;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.nav-backdrop{position:fixed;inset:0;background:rgba(8,16,38,.48);z-index:99;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
 .nav-backdrop.visible{opacity:1;visibility:visible}
 @media(max-width:760px){.nav{gap:10px}.nav-links{display:flex;position:fixed;top:0;left:0;right:auto;width:min(84vw,340px);height:100dvh;max-height:100dvh;overflow-y:auto;padding:86px 22px 28px;background:var(--surface);border:0;border-right:1px solid var(--line);box-shadow:12px 0 36px rgba(10,20,45,.12);flex-direction:column;align-items:stretch;gap:6px;z-index:110;transform:translateX(-110%);transition:transform .25s ease;visibility:hidden}.nav-links.open{display:flex;transform:translateX(0);visibility:visible}.nav-links a{padding:13px 12px;border-radius:10px;font-size:1rem}.nav-links a:hover{background:var(--surface-soft)}.nav-links .nav-cta{margin-top:8px;justify-content:center}.menu-toggle{display:inline-flex;margin-left:auto}.theme-toggle{margin-left:0}.nav-tools{display:flex;align-items:center;gap:8px}.nav-links:before{content:"EasyToolKit";position:absolute;top:25px;left:22px;font:800 1.2rem/1.3 'Manrope',sans-serif;color:var(--ink);letter-spacing:-.04em}}
 @media(min-width:761px){.nav-tools{display:flex;align-items:center;gap:10px}.menu-toggle{display:none}.nav-links{position:static;transform:none;visibility:visible}.theme-toggle{padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){.nav-links,.nav-backdrop{transition:none}}
+
+body.nav-open{overflow:hidden}
