@@ -173,3 +173,49 @@ html[data-theme="dark"] .btn.secondary{background:#202020;border-color:#333;colo
 @media(max-width:760px){.nav-links .theme-toggle{width:100%;margin-top:8px;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .palette-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}.palette-swatch{min-height:120px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:1px solid rgba(127,127,127,.25)}.palette-swatch span{font-weight:800;font-size:.9rem}.palette-swatch button{align-self:flex-start;border:1px solid currentColor;border-radius:8px;background:rgba(255,255,255,.2);color:inherit;padding:5px 9px;font-weight:700}@media(max-width:520px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dark-mode fixes: keep desktop navigation seamless and make fields readable */
+@media(min-width:761px){
+  html[data-theme="dark"] .nav-links{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+  }
+  html[data-theme="dark"] .nav-links>a:not(.nav-cta):not(.theme-toggle){
+    background:transparent!important;
+    border-color:transparent!important;
+  }
+  html[data-theme="dark"] .nav-links>a:not(.nav-cta):not(.theme-toggle):hover{
+    background:#171717!important;
+  }
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .tool-search-wrap input{
+  background:#171717!important;
+  color:#f5f5f5!important;
+  border-color:#3a3a3a!important;
+  caret-color:#f4c542;
+  color-scheme:dark;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder,
+html[data-theme="dark"] .tool-search-wrap input::placeholder{
+  color:#a8a8a8!important;
+  opacity:1;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] .tool-search-wrap input:focus{
+  border-color:#f4c542!important;
+  box-shadow:0 0 0 3px rgba(244,197,66,.18)!important;
+  outline:none;
+}
+html[data-theme="dark"] input::selection,
+html[data-theme="dark"] textarea::selection{
+  background:#f4c542;
+  color:#111;
+}
