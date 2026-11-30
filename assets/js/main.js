@@ -10,7 +10,7 @@
     if(!tools){tools=document.createElement('div');tools.className='nav-tools';menuButton.parentNode.insertBefore(tools,menuButton);tools.appendChild(menuButton);}
     const themeButton=document.createElement('button');
     themeButton.type='button';themeButton.className='theme-toggle';themeButton.setAttribute('aria-label','Toggle color theme');
-    tools.appendChild(themeButton);
+    navigation.appendChild(themeButton);
     const applyTheme=theme=>{document.documentElement.setAttribute('data-theme',theme);themeButton.textContent=theme==='dark'?'☀ Light':'☾ Dark';themeButton.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');themeButton.setAttribute('aria-pressed',String(theme==='dark'));try{localStorage.setItem('easytoolkit-theme',theme);}catch(e){}};
     let saved='';try{saved=localStorage.getItem('easytoolkit-theme')||'';}catch(e){}
     applyTheme(saved==='dark'||(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
