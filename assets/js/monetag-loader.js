@@ -6,7 +6,7 @@
     const response=await fetch('/monetag-tag.html',{cache:'no-store'});
     if(!response.ok)return;
     const markup=await response.text();
-    if(!markup.trim()||markup.includes('PASTE YOUR EXACT MONETAG'))return;
+    if(!markup.trim()||!/<script\\b/i.test(markup))return;
     const doc=new DOMParser().parseFromString(markup,'text/html');
     const tags=[...doc.querySelectorAll('script')];
     for(const source of tags){
