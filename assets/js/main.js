@@ -21,6 +21,36 @@
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
     window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
   }
+
+  /* Add a reusable refresh/start-new control to tool pages */
+  document.querySelectorAll('.tool-shell').forEach(shell=>{
+    if(shell.dataset.resetAdded==='true')return;
+    const heading=shell.querySelector('h2');
+    if(!heading)return;
+    shell.dataset.resetAdded='true';
+    const reset=document.createElement('button');
+    reset.type='button';reset.className='start-new-button';reset.innerHTML='<span aria-hidden="true">↻</span> Start new';
+    reset.setAttribute('aria-label','Reset this tool and start a new task');
+    heading.insertAdjacentElement('afterend',reset);
+    reset.addEventListener('click',()=>{
+      shell.querySelectorAll('input,textarea,select').forEach(field=>{
+        if(field.type==='file'){field.value='';return;}
+        if(field.type==='checkbox'||field.type==='radio'){field.checked=field.defaultChecked;return;}
+        if(field.tagName==='SELECT'){Array.from(field.options).forEach(option=>option.selected=option.defaultSelected);if(field.selectedIndex<0)field.selectedIndex=0;return;}
+        field.value=field.defaultValue;
+      });
+      shell.querySelectorAll('.result,[aria-live="polite"]').forEach(output=>{
+        if(output.id==='qrResult')output.textContent='Your QR code will appear here.';
+        else if(output.id==='formatResult')output.textContent='Choose an image to begin.';
+        else output.textContent='Ready for a new task.';
+      });
+      shell.querySelectorAll('img').forEach(img=>{if(img.id==='qrImage'||img.hasAttribute('data-generated')){img.removeAttribute('src');img.classList.add('hidden');}});
+      ['qrDownload','formatDownload'].forEach(id=>{const button=document.getElementById(id);if(button&&shell.contains(button)){button.classList.add('hidden');button.disabled=false;button.textContent=id==='qrDownload'?'Download QR image':'Download converted image';}});
+      ['qrRender','paletteResults'].forEach(id=>{const el=document.getElementById(id);if(el&&shell.contains(el)){el.innerHTML='';el.classList.add('hidden');}});
+      const any= shell.querySelector('input:not([type="file"]),textarea');if(any)any.focus();
+    });
+  });
+
   const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
   const trimSlash=path=>path.length>1&&path.endsWith('/')?path.slice(0,-1):path;
   const currentPath=trimSlash(window.location.pathname)||'/';
