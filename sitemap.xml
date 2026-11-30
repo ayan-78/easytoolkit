@@ -19,4 +19,7 @@
   <url><loc>https://easytoolkit.vercel.app/tools/gst-calculator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.vercel.app/tools/emi-calculator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.vercel.app/tools/date-difference.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.vercel.app/tools/qr-code-generator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.vercel.app/tools/image-format-converter.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.vercel.app/tools/color-palette-generator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
