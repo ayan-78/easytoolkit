@@ -8,27 +8,28 @@ Responsive multi-page static website with free browser-based utilities for image
 - PDF merger
 - Text case converter
 - Basic calculator
-- Age calculator
-- Percentage calculator and percentage change
-- Discount calculator
+- Age, percentage, discount, GST and EMI calculators
 - Word and character counter
 - Length, weight and temperature converter
+- QR code generator, image format converter and color palette generator
 - About, services, FAQ, contact, privacy and custom 404 pages
 
 ## Design and accessibility
-- Updated blue-violet accent theme, responsive layouts and subtle card motion
-- Mobile navigation, keyboard focus states and reduced-motion support
+- Responsive layouts, mobile navigation, keyboard focus states and reduced-motion support
 - Searchable tool directory and homepage tool search
 
-## Monetag
-See [MONETAG_SETUP.md](MONETAG_SETUP.md). The Monetag loader is prepared, but ads remain inactive until you paste the exact tag generated in your Monetag dashboard into `monetag-tag.html`. Some ad formats require the verification meta tag and/or Monetag-provided `sw.js` in the root.
+## Advertising
+EasyToolKit uses the Adsterra ad codes supplied by the site owner. The shared ad loader inserts:
+- A responsive banner (320×50 on mobile or 728×90 on wider screens)
+- A 300×250 banner placement
+- A Native Banner placement
 
-## SEO before launch
-- Set the real production domain in the sitemap and robots sitemap directive.
-- Add a canonical URL for the production homepage and all indexable pages.
-- Confirm each page's title, description and content matches the actual tool.
+The ad loader is kept in `assets/js/monetag-loader.js` for compatibility with existing page references; its contents now load Adsterra only. No Monetag tags or Monetag service worker are used. Adult ads and intrusive popunder/smartlink formats are not enabled.
+
+## SEO and launch checks
+- Keep the production canonical URLs and sitemap aligned with the deployed domain.
 - Review privacy, advertising and cookie/consent disclosures.
-- Test every tool on mobile and desktop after Vercel redeploys.
+- Test every tool and ad placement on mobile and desktop after deployment.
 
 ## Deploy
-The repository is a static site and can be deployed through the connected Vercel/GitHub workflow. A push to the production branch normally triggers a deployment when Git integration is configured.
+The repository is a static site deployed through Vercel/GitHub integration. A push to the production branch normally triggers a deployment when Git integration is configured.
