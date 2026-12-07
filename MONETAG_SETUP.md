@@ -1,19 +1,18 @@
-# Monetag setup for EasyToolKit
+# Adsterra setup for EasyToolKit
 
-The website now includes a small loader on each HTML page. It reads the exact tag you paste into `monetag-tag.html` and executes its script elements. This lets you update the tag in one place.
+Adsterra ad placements are loaded by the shared script at `assets/js/monetag-loader.js` (the filename remains only to avoid changing every existing page reference). The script contains the publisher-provided Adsterra codes and places ads outside tool input/result panels.
 
-## Add your ad tag
-1. Sign in to Monetag and add/verify your actual website domain.
-2. Create the ad zone/format you want and copy the complete tag from the dashboard.
-3. Open `monetag-tag.html` in this GitHub repository and paste the full tag after the comments. Keep the provided script tags intact.
-4. If Monetag gives a verification meta tag, paste it into the `<head>` of `index.html` and redeploy.
-5. If the format requires `sw.js` (such as some MultiTag/Push setups), download that exact file from Monetag and place it in the repository root. Do not create a fake service worker.
-6. After Vercel redeploys, run Monetag's Installation Check.
+## Configured formats
+- Responsive banner: 320×50 on mobile and 728×90 on wider screens.
+- 300×250 banner.
+- Native Banner.
 
-Monetag says its generated ad tag should be placed in the site's `<head>`, and some formats also require its supplied root `sw.js`. See the [official tag installation guide](https://help.monetag.com/en/articles/6726318-how-do-i-get-started-as-a-publisher-paste-the-ad-tag-into-your-website) and [site verification guide](https://help.monetag.com/en/articles/6726312-how-do-i-get-started-as-a-publisher-add-and-verify-your-website-s).
+Adult ads, Popunder, Smartlink and Social Bar are not enabled.
 
-## Important
-- The tag is not active until you paste your own dashboard code.
-- Keep the exact tag associated with the domain registered in Monetag. Tags are domain-specific.
-- Check ad experience and privacy disclosures before enabling intrusive formats.
-- A valid custom domain is needed to create an accurate sitemap and canonical URLs.
+## Updating ad codes
+If Adsterra issues replacement codes, update the corresponding keys and script URL in the shared loader. Keep each banner key paired with its matching dimensions. Do not paste the same banner key into multiple ad placements.
+
+## Verification
+After the Vercel deployment completes, check the homepage and several tool pages on desktop and mobile. Confirm that each ad loads, does not cover controls, and that the browser console has no site errors. Ad blockers may prevent ads from appearing during testing.
+
+The Google Tag Manager and Google Search Console verification tags are independent of Adsterra and should remain in place.
